@@ -73,6 +73,6 @@ async function orderSubmit(e){
  try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});}catch(err){}
  saveCart([]);renderCart();e.target.reset();
  toast('Commande envoyée ! On te redirige vers le paiement...');
- window.location.href='https://halopays.base44.app/quick-pay?montant='+total.toFixed(2)+'&src=toutic';
+ window.location.href='https://halopays.base44.app/pay/toutic-commande?montant='+total.toFixed(2)+'&src=toutic';
 }
 document.addEventListener('submit',e=>{if(e.target.id==='orderForm')orderSubmit(e);});
